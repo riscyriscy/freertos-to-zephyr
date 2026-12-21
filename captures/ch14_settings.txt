@@ -1,0 +1,42 @@
+$ west build -b native_sim/native/64 examples/ch14_settings
+$ rm -f flash.bin
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+  vdev action: SUSPEND (clock gated)
+*** Booting Zephyr OS build 4e66dbffab0d ***
+settings_subsys_init: 0
+loaded: boot_count 0, period_ms 100 (rc 0)
+saved boot_count 1
+vdev state after enabling runtime PM: suspended
+  vdev action: RESUME (clock running)
+get 1: state active
+get 2: state active (no second action)
+put 1: state active
+  vdev action: SUSPEND (clock gated)
+put 2: state suspended
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+  vdev action: SUSPEND (clock gated)
+*** Booting Zephyr OS build 4e66dbffab0d ***
+settings_subsys_init: 0
+loaded: boot_count 1, period_ms 100 (rc 0)
+stored period_ms 250
+saved boot_count 2
+vdev state after enabling runtime PM: suspended
+  vdev action: RESUME (clock running)
+get 1: state active
+get 2: state active (no second action)
+put 1: state active
+  vdev action: SUSPEND (clock gated)
+put 2: state suspended
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+  vdev action: SUSPEND (clock gated)
+*** Booting Zephyr OS build 4e66dbffab0d ***
+settings_subsys_init: 0
+loaded: boot_count 2, period_ms 250 (rc 0)
+saved boot_count 3
+vdev state after enabling runtime PM: suspended
+  vdev action: RESUME (clock running)
+get 1: state active
+get 2: state active (no second action)
+put 1: state active
+  vdev action: SUSPEND (clock gated)
+put 2: state suspended

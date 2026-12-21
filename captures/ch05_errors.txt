@@ -1,0 +1,11 @@
+== CASE 1: k_event_post without CONFIG_EVENTS
+$ west build -b mps2/an386 examples/ch05_errors -- -DCASE=1
+build/zephyr/include/generated/zephyr/syscalls/kernel.h:798:(.text.main+0x6): undefined reference to `z_impl_k_event_post'
+collect2: error: ld returned 1 exit status
+== CASE 2: k_sem_take(&s, 500) with a bare integer
+$ west build -b mps2/an386 examples/ch05_errors -- -DCASE=2
+freertos-to-zephyr/examples/ch05_errors/src/main.c:19:20: error: incompatible type for argument 2 of 'k_sem_take'
+== CASE 3: k_thread_stack_space_get without CONFIG_INIT_STACKS and CONFIG_THREAD_STACK_INFO
+$ west build -b mps2/an386 examples/ch05_errors -- -DCASE=3
+build/zephyr/include/generated/zephyr/syscalls/kernel.h:98:(.text.main+0x2a): undefined reference to `z_impl_k_thread_stack_space_get'
+collect2: error: ld returned 1 exit status

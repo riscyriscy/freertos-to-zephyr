@@ -1,0 +1,11 @@
+$ west build -b mps2/an386 examples/ch13_zbus
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+  state FILLING entered
+listener: sample 0 = 0
+listener: sample 5 = 185
+listener: sample 10 = 370
+listener: sample 15 = 555
+  state FULL entered
+listener: sample 20 = 740
+history holds 16 samples, sample counter 25

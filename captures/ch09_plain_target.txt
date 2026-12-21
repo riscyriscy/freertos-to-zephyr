@@ -1,0 +1,3 @@
+$ west build -b nucleo_f429zi examples/sampler -- -DEXTRA_CONF_FILE=hardfp.conf -DAPP_PLAIN_NOLINK=ON
+error: zephyr/zephyr_pre0.elf uses VFP register arguments, libringbuf.a(ringbuf.c.obj) does not
+ld.bfd: failed to merge target specific data of file libringbuf.a(ringbuf.c.obj)

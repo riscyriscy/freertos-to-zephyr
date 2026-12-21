@@ -1,0 +1,12 @@
+/ {
+	zephyr,user {
+		sample-period-ms = <250>;
+		strobe-name = "scope probe 1";
+		thresholds = <10 20 30>;
+	};
+};
+
+/* the console UART at a second speed, written in the overlay and not in C */
+&uart0 {
+	current-speed = <9600>;
+};

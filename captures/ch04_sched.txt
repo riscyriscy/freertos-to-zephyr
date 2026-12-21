@@ -1,0 +1,18 @@
+$ west build -b mps2/an386 examples/ch04_sched
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+main     priority   0, in ISR: 0
+timer expiry: in ISR 1
+work     priority  -1, in ISR: 0
+C (-1) starts a busy loop of 40 ms
+C (-1) ends the loop and sleeps
+D (-3) runs
+low (5) step 0 at 310 ms
+low (5) step 1 at 350 ms
+low (5) step 2 at 390 ms
+low (5) step 3 at 430 ms
+low (5) step 4 at 470 ms
+main wakes at 480 ms
+low (5) step 5 at 510 ms
+20 periods of 100 ms: k_msleep 2200 ms, K_TIMEOUT_ABS_MS 2000 ms
+ticks per second 100

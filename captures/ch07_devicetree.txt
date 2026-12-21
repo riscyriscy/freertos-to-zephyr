@@ -1,0 +1,7 @@
+$ west build -b mps2/an386 examples/ch07_devicetree
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+user node: sample-period-ms 250, strobe-name "scope probe 1", thresholds 10 20 30
+console node: uart@40004000 at 0x40004000, current-speed 9600, 2 interrupts
+alias led0 present: 1
+strobe-gpios absent: the code for it is not compiled

@@ -1,0 +1,7 @@
+$ arm-none-eabi-size bench.elf zephyr.elf
+   text	   data	    bss	    dec	    hex	filename
+  15408	      96	  17148	  32652	   7f8c	bench.elf
+  20904	     288	  12198	  33390	   826e	bench386
+  15424	     288	  11690	  27402	   6b0a	bench386nf
+  20356	     284	  12162	  32802	   8022	bench_ts
+  14868	     284	  11654	  26806	   68b6	bench386ts

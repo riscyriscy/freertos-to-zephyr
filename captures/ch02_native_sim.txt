@@ -1,0 +1,8 @@
+$ west build -p always -b native_sim/native/64 zephyr/samples/hello_world
+Board: native_sim, qualifiers: native/64
+Found toolchain: host (gcc/ld)
+$ ./build/zephyr/zephyr.exe
+*** Booting Zephyr OS build 4e66dbffab0d ***
+Hello World! native_sim/native/64
+
+Stopped at 3.010s

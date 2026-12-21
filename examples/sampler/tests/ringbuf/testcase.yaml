@@ -1,0 +1,12 @@
+tests:
+  app.ringbuf:
+    tags: ringbuf
+    platform_allow:
+      - native_sim/native/64
+      - qemu_cortex_m3
+    integration_platforms:
+      - native_sim/native/64
+  app.ringbuf.broken:
+    tags: ringbuf
+    platform_allow: native_sim/native/64
+    extra_args: EXTRA_CFLAGS=-DBROKEN_EXPECTATION

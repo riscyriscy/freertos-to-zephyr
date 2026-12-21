@@ -1,0 +1,6 @@
+$ west build -b mps2/an386 examples/ch17_cmsis
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+t=1s stored=9 samples
+t=2s stored=20 samples
+t=3s stored=30 samples

@@ -1,0 +1,23 @@
+$ west build -b mps2/an386 examples/ch12_overflow
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+main running; HW_STACK_PROTECTION=1 STACK_SENTINEL=0
+bad thread: stack of 512 bytes, recursing
+***** MPU FAULT *****
+  Stacking error (context area might be not valid)
+  Data Access Violation
+  MMFAR Address: 0x200005fc
+Faulting instruction address (r15/pc): 0x00000000
+>>> ZEPHYR FATAL ERROR 2: Stack overflow on CPU 0
+Current thread: 0x200000b0 (bad_tid)
+fatal error handler: reason 2, thread bad_tid
+
+$ west build -b mps2/an386 examples/ch12_overflow -- -DEXTRA_CONF_FILE=sentinel.conf
+*** Booting Zephyr OS build 4e66dbffab0d ***
+main running; HW_STACK_PROTECTION=0 STACK_SENTINEL=1
+bad thread: stack of 512 bytes, recursing
+Faulting instruction address (r15/pc): 0x00001b18
+>>> ZEPHYR FATAL ERROR 2: Stack overflow on CPU 0
+Fault during interrupt handling
+Current thread: 0x200000b0 (bad_)
+fatal error handler: reason 2, thread bad_

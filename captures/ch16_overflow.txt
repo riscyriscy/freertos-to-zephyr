@@ -1,0 +1,3 @@
+$ west build --sysbuild -b nucleo_f429zi examples/sampler -- -DSB_CONFIG_BOOTLOADER_MCUBOOT=y
+ld.bfd: zephyr/zephyr_pre0.elf section `sw_isr_table' will not fit in region `FLASH'
+ld.bfd: region `FLASH' overflowed by 4224 bytes

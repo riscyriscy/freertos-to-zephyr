@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20.0)
+list(APPEND ZEPHYR_EXTRA_MODULES ${CMAKE_CURRENT_SOURCE_DIR}/../../../modules/ringbuf)
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(port_zephyr LANGUAGES C)
+target_sources(app PRIVATE osal_zephyr.c ../core/sampler_core.c)
+target_include_directories(app PRIVATE ../core)

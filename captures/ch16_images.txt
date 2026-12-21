@@ -1,0 +1,27 @@
+$ ls -l build/sampler/zephyr/zephyr.bin build/sampler/zephyr/zephyr.signed.bin build/mcuboot/zephyr/zephyr.bin
+31328 mcuboot/zephyr/zephyr.bin
+44396 sampler/zephyr/zephyr.bin
+44548 sampler/zephyr/zephyr.signed.bin
+
+$ imgtool dumpinfo build/sampler/zephyr/zephyr.signed.bin
+Printing content of signed image: zephyr.signed.bin 
+
+#### Image header (offset: 0x0) ############################
+magic:              0x96f3b83d
+load_addr:          0x0
+hdr_size:           0x400
+protected_tlv_size: 0x0
+img_size:           0xa96c
+flags:              0x0
+version:            1.2.0+0
+############################################################
+#### Payload (offset: 0x400) ###############################
+        type: SHA256 (0x10)	        len:  0x20
+        type: KEYHASH (0x1)	        len:  0x20
+        type: ECDSASIG (0x22)	        len:  0x48
+
+$ grep -A2 'label = "image' build/sampler/zephyr/zephyr.dts
+ label = "mcuboot";  reg = < 0x0 0x8000 >;
+ label = "image-0";  reg = < 0x20000 0x40000 >;
+ label = "image-1";  reg = < 0x60000 0x40000 >;
+ label = "image-scratch";  reg = < 0xa0000 0x20000 >;

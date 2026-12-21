@@ -1,0 +1,23 @@
+$ west twister -T freertos-to-zephyr/examples/sampler/tests/ringbuf -p native_sim/native/64
+INFO    - Using 'host/gnu' toolchain variant.
+ERROR   - native_sim/native/64      app.ringbuf.broken                                 FAILED: rc=1
+ERROR   - see: build/tw3/native_sim_native_64/host_gnu/freertos-to-zephyr/examples/sampler/tests/ringbuf/app.ringbuf.broken/handler.log
+INFO    - 2 test scenarios (2 configurations) selected, 0 configurations filtered (0 by static filter, 0 at runtime).
+INFO    - 1 of 2 executed test configurations passed (50.00%), 0 built (not run), 1 failed, 0 errored, with no warnings in 26.68 seconds.
+INFO    - 3 of 4 executed test cases passed (75.00%), 1 failed on 1 out of total 1784 platforms (0.06%).
+
+$ cat twister-out/.../app.ringbuf.broken/handler.log
+*** Booting Zephyr OS build 4e66dbffab0d ***
+RunID started: 815f77f2d2ace3c6768d09dbbad42d26
+Running TESTSUITE ringbuf
+===================================================================
+START - test_fifo_order
+
+    Assertion failed at WEST_TOPDIR/freertos-to-zephyr/examples/sampler/tests/ringbuf/src/main.c:23: ringbuf_test_fifo_order: (b not equal to 2)
+expected FIFO order
+ FAIL - test_fifo_order in 0.000 seconds
+===================================================================
+START - test_full_and_empty
+ PASS - test_full_and_empty in 0.000 seconds
+===================================================================
+TESTSUITE ringbuf failed.

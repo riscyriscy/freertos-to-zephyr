@@ -1,0 +1,9 @@
+$ west boards -n "nucleo_f429zi|native_sim|mps2|qemu_cortex_m3"
+nucleo_f429zi
+mps2
+native_sim
+qemu_cortex_m3
+$ west boards -n nucleo_f429zi --format "{name} {qualifiers}"
+nucleo_f429zi stm32f429xx
+$ west boards -n mps2 --format "{name} {qualifiers}"
+mps2 an383,an385,an386,an500,an521/cpu0,an521/cpu0/ns,an521/cpu1

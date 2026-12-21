@@ -1,0 +1,47 @@
+$ west build -b mps2/an386 examples/sampler -- -DEXTRA_CONF_FILE=shell.conf
+$ python3 tools/shell_session.py build/zephyr/zephyr.elf "kernel version" "kernel uptime" "kernel thread list" "kernel thread stacks"
+uart:~$ kernel version
+Zephyr version 4.5.1
+uart:~$ kernel uptime
+Uptime: 5530 ms
+uart:~$ kernel thread list
+Scheduler: 4 since last call
+Threads:
+ 0x20000200 consumer_tid
+	options: 0x2, priority: 5 timeout: 0
+	state: pending, entry: 0x731
+	Total execution cycles: 35834 (0 %)
+	stack size 1024, unused 808, usage 216 / 1024 (21 %)
+*0x20000890 shell_uart
+	options: 0x2, priority: 14 timeout: 0
+	state: queued, entry: 0x4c75
+	Total execution cycles: 471265 (0 %)
+	stack size 2048, unused 912, usage 1136 / 2048 (55 %)
+ 0x20000330 logging
+	options: 0x2, priority: 14 timeout: 0
+	state: pending, entry: 0x2041
+	Total execution cycles: 8072 (0 %)
+	stack size 2048, unused 1840, usage 208 / 2048 (10 %)
+ 0x20001030 sysworkq
+	options: 0x3, priority: -1 timeout: 0
+	state: pending, entry: 0x569
+	Total execution cycles: 51715 (0 %)
+	stack size 1024, unused 784, usage 240 / 1024 (23 %)
+ 0x20000c70 idle
+	options: 0x3, priority: 15 timeout: 0
+	state: , entry: 0x7919
+	Total execution cycles: 188433937 (99 %)
+	stack size 320, unused 272, usage 48 / 320 (15 %)
+ 0x20000d90 main
+	options: 0x3, priority: 0 timeout: 0
+	state: sleeping, entry: 0x7575
+	Total execution cycles: 34902 (0 %)
+	stack size 1024, unused 664, usage 360 / 1024 (35 %)
+uart:~$ kernel thread stacks
+0x20000200 consumer_tid                     (real size 1024):	unused  808	usage  216 / 1024 (21 %)
+0x20000890 shell_uart                       (real size 2048):	unused  912	usage 1136 / 2048 (55 %)
+0x20000330 logging                          (real size 2048):	unused 1840	usage  208 / 2048 (10 %)
+0x20001030 sysworkq                         (real size 1024):	unused  784	usage  240 / 1024 (23 %)
+0x20000c70 idle                             (real size  320):	unused  272	usage   48 /  320 (15 %)
+0x20000d90 main                             (real size 1024):	unused  664	usage  360 / 1024 (35 %)
+0x20002bc8 IRQ 00                           (real size 4096):	unused 3848	usage  248 / 4096 ( 6 %)

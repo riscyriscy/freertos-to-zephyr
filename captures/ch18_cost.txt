@@ -1,0 +1,49 @@
+$ west build -b mps2/an386 examples/bench
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+calibration: empty loop of 1000 is 1604 cycles
+semaphore give + take                25.5
+mutex lock + unlock                  67.1
+queue put + get, 4 bytes             96.7
+task switch by yield (each way)     496.3
+give to a waiting higher task       547.2
+interrupt to task running           551.2
+
+$ west build -b mps2/an386 examples/bench -- -DEXTRA_CONF_FILE=nofpu.conf
+*** Booting Zephyr OS build 4e66dbffab0d ***
+calibration: empty loop of 1000 is 1603 cycles
+semaphore give + take                25.6
+mutex lock + unlock                  67.2
+queue put + get, 4 bytes             96.8
+task switch by yield (each way)     486.0
+give to a waiting higher task       536.8
+interrupt to task running           540.0
+
+$ west build -b mps2/an386 examples/bench -- -DEXTRA_CONF_FILE=ts.conf
+*** Booting Zephyr OS build 4e66dbffab0d ***
+calibration: empty loop of 1000 is 1603 cycles
+semaphore give + take                25.6
+mutex lock + unlock                  67.2
+queue put + get, 4 bytes             96.8
+task switch by yield (each way)      70.0
+give to a waiting higher task       122.4
+interrupt to task running           127.0
+
+$ west build -b mps2/an386 examples/bench -- -DEXTRA_CONF_FILE=nots.conf
+*** Booting Zephyr OS build 4e66dbffab0d ***
+calibration: empty loop of 1000 is 1603 cycles
+semaphore give + take                25.6
+mutex lock + unlock                  67.2
+queue put + get, 4 bytes             96.8
+task switch by yield (each way)      59.6
+give to a waiting higher task       112.0
+interrupt to task running           116.0
+
+$ qemu-system-arm -machine mps2-an386 -nographic -icount shift=5,sleep=off -semihosting-config enable=on,target=native -kernel bench.elf
+calibration: empty loop of 1000 is 1606 cycles
+semaphore give + take               116.7
+mutex lock + unlock                 139.1
+queue put + get, 4 bytes            165.7
+task switch by yield (each way)      63.0
+give to a waiting higher task       220.2
+interrupt to task running           206.9

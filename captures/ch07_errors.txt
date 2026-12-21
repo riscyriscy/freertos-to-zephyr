@@ -1,0 +1,12 @@
+== An alias that does not exist
+$ west build -b mps2/an386 examples/ch07_devicetree -- -DCASE=1
+zephyr/include/zephyr/device.h:102:41: error: '__device_dts_ord_DT_N_ALIAS_led7_P_gpios_IDX_0_PH_ORD' undeclared here (not in a function)
+zephyr/include/zephyr/devicetree.h:288:32: error: 'DT_N_ALIAS_led7_P_gpios_IDX_0_VAL_pin' undeclared here (not in a function); did you mean 'DT_N_S_leds_S_led_1_P_gpios_IDX_0_VAL_pin'?
+
+== A device whose node is disabled
+$ west build -b mps2/an386 examples/ch07_devicetree -- -DCASE=2 -DEXTRA_DTC_OVERLAY_FILE=cases/disable_uart1.overlay
+zephyr/include/zephyr/device.h:102:41: error: '__device_dts_ord_43' undeclared here (not in a function); did you mean '__device_dts_ord_41'?
+
+== A property that the binding does not declare
+$ west build -b mps2/an386 examples/ch07_devicetree -- -DEXTRA_DTC_OVERLAY_FILE=cases/typo.overlay
+devicetree error: 'current-speeed' appears in /soc/uart@40004000 in build/zephyr/zephyr.dts.pre, but is not declared in 'properties:' in zephyr/dts/bindings/serial/arm,cmsdk-uart.yaml

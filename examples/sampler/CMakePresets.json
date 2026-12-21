@@ -1,0 +1,43 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "zephyr-base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/../../../build/${presetName}",
+            "environment": {
+                "ZEPHYR_BASE": "${sourceDir}/../../../zephyr",
+                "ZEPHYR_TOOLCHAIN_VARIANT": "gnuarmemb",
+                "GNUARMEMB_TOOLCHAIN_PATH": "/usr"
+            }
+        },
+        {
+            "name": "qemu",
+            "inherits": "zephyr-base",
+            "cacheVariables": { "BOARD": "mps2/an386" }
+        },
+        {
+            "name": "nucleo",
+            "inherits": "zephyr-base",
+            "cacheVariables": { "BOARD": "nucleo_f429zi" }
+        },
+        {
+            "name": "nucleo-hardfp",
+            "inherits": "nucleo",
+            "cacheVariables": { "EXTRA_CONF_FILE": "hardfp.conf" }
+        },
+        {
+            "name": "sim",
+            "inherits": "zephyr-base",
+            "environment": { "ZEPHYR_TOOLCHAIN_VARIANT": "host" },
+            "cacheVariables": { "BOARD": "native_sim/native/64" }
+        }
+    ],
+    "buildPresets": [
+        { "name": "qemu", "configurePreset": "qemu" },
+        { "name": "nucleo", "configurePreset": "nucleo" },
+        { "name": "nucleo-hardfp", "configurePreset": "nucleo-hardfp" },
+        { "name": "sim", "configurePreset": "sim" }
+    ]
+}

@@ -1,0 +1,10 @@
+$ west build --sysbuild -b nucleo_f429zi examples/sampler -- -DSB_CONFIG_BOOTLOADER_MCUBOOT=y -DSB_CONFIG_BOOT_SIGNATURE_TYPE_ECDSA_P256=y
+WARNING: Using default MCUboot signing key file, this file is for debug use
+only and is not secure!
+Unable to determine erase size/total size of slot0 partition
+Unable to calculate minimum number of sector sizes, falling back to 128
+sector default.  Please disable CONFIG_BOOT_MAX_IMG_SECTORS_AUTO and set
+           FLASH:       31328 B        32 KB     95.61%
+             RAM:       18176 B       192 KB      9.24%
+           FLASH:       44396 B     261562 B     16.97%
+             RAM:       11136 B       192 KB      5.66%

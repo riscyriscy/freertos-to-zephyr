@@ -1,0 +1,12 @@
+/ {
+	vs0: vsensor0 {
+		compatible = "handbook,vsensor";
+		scale = <3>;
+	};
+
+	vs1: vsensor1 {
+		compatible = "handbook,vsensor";
+		scale = <7>;
+		fail-init;
+	};
+};

@@ -1,0 +1,20 @@
+mainmenu "Sampler application"
+
+config APP_SAMPLE_PERIOD_MS
+	int "Sample period (ms)"
+	default 100
+	range 1 10000
+	help
+	  Period of the k_timer that triggers sampling.
+
+config APP_QUEUE_DEPTH
+	int "Sample queue depth"
+	default 8
+
+# Gives the app its own CONFIG_APP_LOG_LEVEL_* choice, like any subsystem
+module = APP
+module-str = app
+source "subsys/logging/Kconfig.template.log_config"
+
+# Must come last: pulls in the whole Zephyr Kconfig tree
+source "Kconfig.zephyr"

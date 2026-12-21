@@ -1,0 +1,26 @@
+$ west build -b mps2/an386 examples/sampler -- -DEXTRA_CONF_FILE=obs.conf
+$ west build -d build -t run
+
+*** Booting Zephyr OS build 4e66dbffab0d ***
+[00:00:00.000,000] <inf> app: sampler 1.2.0 on mps2, period 100 ms
+Thread analyze:
+ thread_analyzer     : STACK: unused  776 usage  248 / 1024 ( 24 %); CPU:  10 %
+                     : Total CPU cycles used: 5045
+ consumer_tid        : STACK: unused  808 usage  216 / 1024 ( 21 %); CPU:   1 %
+                     : Total CPU cycles used: 634
+ shell_uart          : STACK: unused 1608 usage  440 / 2048 ( 21 %); CPU:  14 %
+                     : Total CPU cycles used: 10037
+ logging             : STACK: unused 1840 usage  208 / 2048 ( 10 %); CPU:   0 %
+                     : Total CPU cycles used: 687
+ sysworkq            : STACK: unused  784 usage  240 / 1024 ( 23 %); CPU:   0 %
+                     : Total CPU cycles used: 450
+ idle                : STACK: unused  288 usage   32 /  320 ( 10 %); CPU:   0 %
+                     : Total CPU cycles used: 0
+ main                : STACK: unused  664 usage  360 / 1024 ( 35 %); CPU:  30 %
+                     : Total CPU cycles used: 31102
+ ISR0                : STACK: unused 3936 usage  160 / 4096 (  3 %); CPU:   0 %
+                     : Total CPU cycles used: 0
+[00:00:01.010,000] <inf> app: t=1s history=9 samples
+[00:00:02.020,000] <inf> app: t=2s history=20 samples
+[00:00:03.030,000] <inf> app: t=3s history=30 samples
+[00:00:04.040,000] <inf> app: t=4s history=40 samples

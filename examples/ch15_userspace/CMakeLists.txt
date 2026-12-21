@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20.0)
+if(NOT DEFINED CASE)
+  set(CASE 0)
+endif()
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(ch15_userspace LANGUAGES C)
+target_compile_definitions(app PRIVATE CASE=${CASE})
+target_sources(app PRIVATE src/main.c)

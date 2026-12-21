@@ -1,0 +1,5 @@
+config RINGBUF
+	bool "Portable byte ring buffer"
+	help
+	  Lock-free single-producer/single-consumer ring buffer. The same
+	  sources also build outside Zephyr (host unit tests, bare metal).

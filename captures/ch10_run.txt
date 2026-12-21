@@ -1,0 +1,18 @@
+$ west build -b mps2/an386 examples/sampler
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+[00:00:00.000,000] <inf> app: sampler 1.2.0 on mps2, period 100 ms
+[00:00:01.010,000] <inf> app: t=1s history=9 samples
+[00:00:02.020,000] <inf> app: t=2s history=20 samples
+[00:00:03.030,000] <inf> app: t=3s history=30 samples
+[00:00:04.040,000] <inf> app: t=4s history=40 samples
+[00:00:05.050,000] <inf> app: t=5s history=50 samples
+[00:00:06.060,000] <inf> app: t=6s history=60 samples
+
+$ west build -b native_sim/native/64 examples/sampler
+$ ./build/zephyr/zephyr.exe
+*** Booting Zephyr OS build 4e66dbffab0d ***
+[00:00:00.000,000] <inf> app: sampler 1.2.0 on native_sim, period 100 ms
+[00:00:01.010,000] <inf> app: t=1s history=9 samples
+[00:00:02.020,000] <inf> app: t=2s history=20 samples
+

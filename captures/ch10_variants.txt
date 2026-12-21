@@ -1,0 +1,10 @@
+$ west build -b nucleo_f429zi examples/sampler
+FLASH: 43196 B RAM: 11136 B 
+$ west build -b nucleo_f429zi examples/sampler -- -DEXTRA_CONF_FILE=hardfp.conf
+FLASH: 48076 B RAM: 11968 B 
+$ west build -b nucleo_f429zi examples/sampler -- -DEXTRA_CONF_FILE=hardfp.conf -DAPP_PLAIN=ON
+FLASH: 48076 B RAM: 11968 B 
+$ west build -b mps2/an386 examples/sampler -- -DFILE_SUFFIX=release
+FLASH: 30280 B RAM: 11416 B 
+$ west build -b nucleo_f429zi examples/sampler -S rtt-console
+FLASH: 44460 B RAM: 12352 B 

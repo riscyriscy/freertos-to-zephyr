@@ -1,0 +1,15 @@
+description: Virtual sensor that returns a counter multiplied by a scale
+
+compatible: "handbook,vsensor"
+
+include: base.yaml
+
+properties:
+  scale:
+    type: int
+    required: true
+    description: Multiplier applied to the counter
+
+  fail-init:
+    type: boolean
+    description: Make the init function return an error, to show a device that is not ready

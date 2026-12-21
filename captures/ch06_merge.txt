@@ -1,0 +1,5 @@
+$ west build -b mps2/an386 examples/sampler
+Parsing freertos-to-zephyr/examples/sampler/Kconfig
+Loaded configuration 'zephyr/boards/arm/mps2/mps2_an386_defconfig'
+Merged configuration 'freertos-to-zephyr/examples/sampler/prj.conf'
+Merged configuration 'freertos-to-zephyr/examples/sampler/boards/mps2_an386.conf'

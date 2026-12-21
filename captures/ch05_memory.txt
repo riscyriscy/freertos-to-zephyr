@@ -1,0 +1,14 @@
+$ west build -b mps2/an386 examples/ch05_memory
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+k_malloc(600) four times from a heap of 2048 bytes: 3 served, the last one returned NULL
+after k_free of the second block, k_malloc(600) returns a block
+k_mem_slab of 4 blocks of 64 bytes: 4 of 5 requests served, 4 used, 0 free
+k_heap_alloc(200) from a private heap: a block
+low holds the mutex at priority 8
+high (2) asks for the mutex
+low, with high waiting, runs at priority 2
+high got the mutex
+mid (5) starts a busy loop of 10 ms
+mid (5) ends
+low released the mutex, priority back to 8

@@ -1,0 +1,4 @@
+$ west build -b mps2/an386 examples/sampler -- -DEXTRA_CONF_FILE=obs.conf
+warning: THREAD_ANALYZER_AUTO_INTERVAL was assigned the value '4' but got the value '60'.
+warning: user value 4 on the int symbol THREAD_ANALYZER_AUTO_INTERVAL ignored due to being outside the active range ([5, 3600]) -- falling back on defaults
+error: Aborting due to Kconfig warnings

@@ -1,0 +1,14 @@
+$ west build -b mps2/an386 examples/ch03_kernel
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+main thread priority 0, system workqueue priority -1
+worker: interrupt 1, events 0x0, thread priority 4
+worker: interrupt 2, events 0x1, thread priority 4
+worker: interrupt 3, events 0x1, thread priority 4
+worker: no interrupt within 500 ms
+worker stack headroom: 672 of 1024 bytes
+worker: no interrupt within 500 ms
+worker: no interrupt within 500 ms
+worker: no interrupt within 500 ms
+worker: no interrupt within 500 ms
+worker: no interrupt within 500 ms

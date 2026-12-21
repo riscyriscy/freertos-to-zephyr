@@ -1,0 +1,14 @@
+$ west build -b mps2/an386 examples/ch08_driver
+$ west build -d build -t run
+init vsensor0: scale 3
+init vsensor1: scale 7, returns -EIO
+*** Booting Zephyr OS build 4e66dbffab0d ***
+init order 0: PRE_KERNEL_1 priority 10
+init order 1: PRE_KERNEL_1 priority 60
+init order 2: PRE_KERNEL_2 priority 10
+init order 3: POST_KERNEL priority 90
+init order 4: APPLICATION priority 10
+vsensor0: sample 0 = 3
+vsensor0: sample 1 = 6
+vsensor0: sample 2 = 9
+vsensor1: not ready, the application skips it

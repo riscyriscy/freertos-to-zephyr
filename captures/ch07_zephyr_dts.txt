@@ -1,0 +1,11 @@
+$ grep -n -A5 "zephyr,user {" build/zephyr/zephyr.dts
+	zephyr,user {
+		sample-period-ms = < 0xfa >;    /* in examples/ch07_devicetree/boards/mps2_an386.overlay:3 */
+		strobe-name = "scope probe 1";  /* in examples/ch07_devicetree/boards/mps2_an386.overlay:4 */
+		thresholds = < 0xa 0x14 0x1e >; /* in examples/ch07_devicetree/boards/mps2_an386.overlay:5 */
+	};
+};
+$ grep -n current-speed build/zephyr/zephyr.dts
+			current-speed = < 0x2580 >;       /* in examples/ch07_devicetree/boards/mps2_an386.overlay:11 */
+			current-speed = < 0x1c200 >;      /* in zephyr/boards/arm/mps2/mps2_base.dtsi:131 */
+			current-speed = < 0x1c200 >;      /* in zephyr/boards/arm/mps2/mps2_base.dtsi:140 */

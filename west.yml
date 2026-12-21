@@ -1,0 +1,31 @@
+manifest:
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+    - name: freertos
+      url-base: https://github.com/FreeRTOS
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.5.1
+      import:
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - hal_stm32
+          - picolibc
+          - mcuboot
+          - zcbor
+          - tinycrypt
+          - mbedtls
+          - tf-psa-crypto
+          - tf-psa-crypto-drivers
+          - segger
+          - hal_nordic
+    - name: FreeRTOS-Kernel
+      remote: freertos
+      revision: V11.3.3
+      path: modules/freertos-kernel
+  self:
+    path: freertos-to-zephyr

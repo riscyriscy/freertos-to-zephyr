@@ -1,0 +1,16 @@
+$ cmake --list-presets
+Available configure presets:
+  "qemu"
+  "nucleo"
+  "nucleo-hardfp"
+  "sim"
+$ cmake --preset qemu
+  BOARD="mps2/an386"
+Preset environment variables:
+-- Application: WEST_TOPDIR/freertos-to-zephyr/examples/sampler
+-- Board: mps2, qualifiers: an386
+-- Build files have been written to: WEST_TOPDIR/build/qemu
+$ cmake --build --preset qemu
+[1104/1104] Linking C executable zephyr/zephyr.elf
+           FLASH:       39208 B         4 MB      0.93%
+             RAM:       12888 B         4 MB      0.31%

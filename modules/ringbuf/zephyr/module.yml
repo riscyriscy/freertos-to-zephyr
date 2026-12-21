@@ -1,0 +1,4 @@
+name: ringbuf
+build:
+  cmake: .                # CMakeLists.txt at the module root
+  kconfig: Kconfig        # Kconfig at the module root

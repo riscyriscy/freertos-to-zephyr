@@ -1,0 +1,16 @@
+/*
+ * Applied automatically on top of the board's devicetree when building
+ * for nucleo_f429zi. Replaces what CubeMX pin configuration did.
+ */
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	aliases {
+		led0 = &blue_led_1;	/* heartbeat on the blue LED instead of green */
+	};
+
+	zephyr,user {
+		/* App-specific pin with no binding of its own: a scope/debug strobe */
+		strobe-gpios = <&gpiog 2 GPIO_ACTIVE_HIGH>;
+	};
+};

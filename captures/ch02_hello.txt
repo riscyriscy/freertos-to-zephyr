@@ -1,0 +1,11 @@
+$ west build -p always -b mps2/an386 zephyr/samples/hello_world
+Board: mps2, qualifiers: an386
+Found toolchain: gnuarmemb (/usr)
+Memory region         Used Size  Region Size  %age Used
+           FLASH:       18328 B         4 MB      0.44%
+             RAM:        6432 B         4 MB      0.15%
+        IDT_LIST:           0 B        32 KB      0.00%
+
+$ west build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+Hello World! mps2/an386

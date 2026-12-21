@@ -1,0 +1,11 @@
+$ west twister -T freertos-to-zephyr/examples/sampler/tests/ringbuf -p native_sim/native/64 -s app.ringbuf
+INFO    - Using 'host/gnu' toolchain variant.
+INFO    - 1 test scenarios (1 configurations) selected, 0 configurations filtered (0 by static filter, 0 at runtime).
+INFO    - 1 of 1 executed test configurations passed (100.00%), 0 built (not run), 0 failed, 0 errored, with no warnings in 16.15 seconds.
+INFO    - 2 of 2 executed test cases passed (100.00%) on 1 out of total 1784 platforms (0.06%).
+
+$ west twister -T freertos-to-zephyr/examples/sampler/tests/ringbuf -p qemu_cortex_m3 -s app.ringbuf --disable-warnings-as-errors
+INFO    - Using 'gnuarmemb' toolchain variant.
+INFO    - 1 test scenarios (1 configurations) selected, 0 configurations filtered (0 by static filter, 0 at runtime).
+INFO    - 1 of 1 executed test configurations passed (100.00%), 0 built (not run), 0 failed, 0 errored, with no warnings in 51.97 seconds.
+INFO    - 2 of 2 executed test cases passed (100.00%) on 1 out of total 1784 platforms (0.06%).

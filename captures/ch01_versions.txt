@@ -1,0 +1,27 @@
+$ west --version
+West version: v1.5.0
+$ cmake --version | head -n 1
+cmake version 3.28.3
+$ arm-none-eabi-gcc --version | head -n 1
+arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009
+$ qemu-system-arm --version | head -n 1
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+$ head -n 4 zephyr/VERSION
+VERSION_MAJOR = 4
+VERSION_MINOR = 5
+PATCHLEVEL = 1
+VERSION_TWEAK = 0
+$ cat zephyr/SDK_VERSION
+1.0.1
+$ west list
+manifest         freertos-to-zephyr           HEAD
+zephyr           zephyr                       v4.5.1
+FreeRTOS-Kernel  modules/freertos-kernel      V11.3.3
+cmsis            modules/hal/cmsis            512cc7e895e8491696b61f7ba8066b4a182569b8
+cmsis_6          modules/hal/cmsis_6          1c1840af7a7e757d6e2fec3ddb0e5ce0dfcc93c8
+hal_nordic       modules/hal/nordic           c708b9fe1b7a36090c468374811a6e934b97e54a
+hal_stm32        modules/hal/stm32            c9550199186236d610092f4005f8c9bae2a6bfcf
+mcuboot          bootloader/mcuboot           d7a6b3d9f4e3c3781c27bf7b6c401fff9c6d4b46
+picolibc         modules/lib/picolibc         01254932e8e81085817ed61fd858648584ffe37c
+segger           modules/debug/segger         50892fdbcf2f570e67baa72b8894a66b16946f72
+zcbor            modules/lib/zcbor            9164bd18dcd88ff9d9ef98279501fc1093571017

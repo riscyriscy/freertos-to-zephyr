@@ -1,0 +1,91 @@
+$ grep -ril 'tms570\|hercules' zephyr/ | wc -l
+0
+$ ls zephyr/boards/amd
+acp_6_0_adsp
+acp_7_0_adsp
+acp_7_x_adsp
+common
+index.rst
+kv260_r5
+versal2_apu
+versal2_rpu
+versal_apu
+versal_rpu
+versalnet_apu
+versalnet_rpu
+zynqmp_apu
+zynqmp_rpu
+$ ls zephyr/soc/amd
+acp_6_0
+acp_7_0
+acp_7_x
+$ west boards -n 'versal|zynqmp|kv260' --format '{name}'
+kv260_r5
+versal2_apu
+versal2_rpu
+versal_apu
+versal_rpu
+versalnet_apu
+versalnet_rpu
+zynqmp_apu
+zynqmp_rpu
+$ ls zephyr/boards/ti | head
+am243x_evm
+am62l_evm
+cc1312r1_launchxl
+cc1352p1_launchxl
+cc1352p7_launchpad
+cc1352r1_launchxl
+cc1352r_sensortag
+cc26x2r1_launchxl
+cc3220sf_launchxl
+cc3235sf_launchxl
+common
+index.rst
+$ ls zephyr/boards/st | wc -l
+141
+$ ls zephyr/boards | wc -l
+193
+$ ls zephyr/arch/arm/core
+CMakeLists.txt
+Kconfig
+Kconfig.vfp
+__aeabi_atexit.c
+arm9
+cortex_a_r
+cortex_m
+elf.c
+fatal.c
+gdbstub.c
+header.S
+irq_offload.c
+mmu
+mpu
+nmi.c
+nmi_on_reset.S
+offsets
+stacktrace.c
+swi_tables.ld
+tls.c
+userspace.S
+vector_table.ld
+zimage_header.ld
+$ ls zephyr/arch
+CMakeLists.txt
+Kconfig
+arc
+archs.yml
+arm
+arm64
+common
+hardening.yaml
+hexagon
+mips
+openrisc
+posix
+riscv
+rx
+sparc
+tricore
+x86
+xtensa
