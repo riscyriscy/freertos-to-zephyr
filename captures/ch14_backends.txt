@@ -1,0 +1,42 @@
+$ west build -b native_sim/native/64 examples/ch14_settings
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+loaded: boot_count 0, period_ms 100 (rc 0)
+saved boot_count 1
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+loaded: boot_count 1, period_ms 100 (rc 0)
+stored period_ms 250
+saved boot_count 2
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+loaded: boot_count 2, period_ms 250 (rc 0)
+saved boot_count 3
+$ python3 tools/count_programmed.py flash.bin
+108 of 2097152 bytes programmed
+
+$ west build -b native_sim/native/64 examples/ch14_settings -- -DEXTRA_CONF_FILE=fcb.conf
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+loaded: boot_count 0, period_ms 100 (rc 0)
+saved boot_count 1
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+loaded: boot_count 1, period_ms 100 (rc 0)
+stored period_ms 250
+saved boot_count 2
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+loaded: boot_count 2, period_ms 250 (rc 0)
+saved boot_count 3
+$ python3 tools/count_programmed.py flash.bin
+89 of 2097152 bytes programmed
+
+$ west build -b native_sim/native/64 examples/ch14_settings -- -DEXTRA_CONF_FILE=zms.conf
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+loaded: boot_count 0, period_ms 100 (rc 0)
+saved boot_count 1
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+loaded: boot_count 1, period_ms 100 (rc 0)
+stored period_ms 250
+saved boot_count 2
+$ ./build/zephyr/zephyr.exe --flash=flash.bin
+loaded: boot_count 2, period_ms 250 (rc 0)
+saved boot_count 3
+$ python3 tools/count_programmed.py flash.bin
+213 of 2097152 bytes programmed
+

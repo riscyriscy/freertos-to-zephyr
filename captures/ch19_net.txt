@@ -1,0 +1,11 @@
+$ west build -b mps2/an386 examples/ch19_net
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+server: bind returned 0
+default interface is up: 1
+server: received 6 bytes "ping 1", echoing
+client: reply 1 is "ping 1"
+server: received 6 bytes "ping 2", echoing
+client: reply 2 is "ping 2"
+server: received 6 bytes "ping 3", echoing
+client: reply 3 is "ping 3"

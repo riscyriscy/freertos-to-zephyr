@@ -1,0 +1,25 @@
+$ imgtool verify -k root-ec-p256.pem good.bin
+Image version: 1.2.0+0
+Image was correctly validated
+
+$ printf 'U' | dd of=bad.bin bs=1 seek=8192 conv=notrunc
+$ imgtool verify -k root-ec-p256.pem bad.bin
+Image has an invalid hash
+
+$ imgtool verify -k other.pem good.bin
+No signature found for the given key
+
+$ imgtool sign --key root-ec-p256.pem --header-size 0x400 --align 8 --version 1.2.0 --slot-size 0x40000 --pad zephyr.bin padded.bin
+$ ls -l padded.bin | awk '{print $5}'
+262144
+$ tail -c 48 padded.bin | od -An -tx1
+ ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+*
+ 77 c2 95 f3 60 d2 ef 7f 35 52 50 0f 2c b6 79 80
+$ imgtool sign --key root-ec-p256.pem --header-size 0x400 --align 8 --version 1.2.0 --slot-size 0x40000 --pad --confirm zephyr.bin padded.bin
+$ ls -l padded.bin | awk '{print $5}'
+262144
+$ tail -c 48 padded.bin | od -An -tx1
+ ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+ ff ff ff ff ff ff ff ff 01 ff ff ff ff ff ff ff
+ 77 c2 95 f3 60 d2 ef 7f 35 52 50 0f 2c b6 79 80

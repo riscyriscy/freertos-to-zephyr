@@ -368,6 +368,146 @@ sec_ch17b() {
       runq cmsis_silent 8 12; } > $OUT/ch17_cmsis_silent.txt 2>&1
 }
 
+# Sections added for the second edition of the omissions: interrupts, work queues, SMP, byte streams, heaps,
+# Kconfig rules, watchdogs, settings backends, image checks, extra costs and networking.
+sec_ch03b() {
+    (cd "$WS" && zbuild mps2/an386 freertos-to-zephyr/examples/ch03_irqprio ch03irq > /dev/null)
+    { cmd west build -b mps2/an386 examples/ch03_irqprio
+      cmd west build -d build -t run
+      runq ch03irq 5 20; } > $OUT/ch03_irqprio.txt 2>&1
+}
+
+sec_ch04b() {
+    (cd "$WS" && zbuild mps2/an386 freertos-to-zephyr/examples/ch04_work ch04work > /dev/null)
+    { cmd west build -b mps2/an386 examples/ch04_work
+      cmd west build -d build -t run
+      runq ch04work 6 30; } > $OUT/ch04_work.txt 2>&1
+    # SMP needs a 64-bit Arm board; the Arm GNU 32-bit toolchain cannot build it, so the distribution cross compiler is used
+    (cd "$WS" && ZEPHYR_TOOLCHAIN_VARIANT=cross-compile CROSS_COMPILE=/usr/bin/aarch64-linux-gnu- west build -p always -b qemu_cortex_a53/qemu_cortex_a53/smp freertos-to-zephyr/examples/ch04_smp -d "$BUILD/smp" -- -DEXTRA_CONF_FILE=toolchain.conf > "$BUILD/smp.log" 2>&1)
+    (cd "$BUILD/smp" && timeout 25 qemu-system-aarch64 -cpu cortex-a53 -machine virt,gic-version=3 -nographic -no-reboot -net none -smp cpus=2 -kernel zephyr/zephyr.elf > "$BUILD/smp.out" 2>&1)
+    { cmd west build -b qemu_cortex_a53/qemu_cortex_a53/smp examples/ch04_smp
+      cmd qemu-system-aarch64 -cpu cortex-a53 -machine virt,gic-version=3 -smp cpus=2 -kernel zephyr.elf
+      grep -v -E "terminating on signal|^$" "$BUILD/smp.out" | head -n 20; } > $OUT/ch04_smp.txt 2>&1
+}
+
+sec_ch05b() {
+    (cd "$WS" && zbuild mps2/an386 freertos-to-zephyr/examples/ch05_buffers ch05buf > /dev/null)
+    { cmd west build -b mps2/an386 examples/ch05_buffers
+      cmd west build -d build -t run
+      runq ch05buf 5 40; } > $OUT/ch05_buffers.txt 2>&1
+}
+
+sec_ch06b() {
+    local d="$WS/freertos-to-zephyr/examples/ch06_select" cfg
+    for v in plain select imply; do
+        case $v in
+          plain)  x="";;
+          select) x="-DEXTRA_CONF_FILE=select_conflict.conf";;
+          imply)  x="-DEXTRA_CONF_FILE=imply_override.conf";;
+        esac
+        (cd "$WS" && ZEPHYR_TOOLCHAIN_VARIANT=gnuarmemb west build -p always -b mps2/an386 "$d" -d "$BUILD/k_$v" -- $x > "$BUILD/k_$v.log" 2>&1)
+    done
+    cfg() { grep -E "^(# )?CONFIG_(THREAD_MONITOR|INIT_STACKS|LOG_RUNTIME_FILTERING)[= ]" "$BUILD/k_$1/zephyr/.config" | sort; }
+    {
+        cmd cat prj.conf; cat "$d/prj.conf"
+        cmd west build -b mps2/an386 examples/ch06_select
+        cmd "grep -E 'THREAD_MONITOR|INIT_STACKS|LOG_RUNTIME_FILTERING' build/zephyr/.config"
+        cfg plain
+        echo
+        cmd cat select_conflict.conf; cat "$d/select_conflict.conf"
+        cmd west build -b mps2/an386 examples/ch06_select -- -DEXTRA_CONF_FILE=select_conflict.conf
+        grep -A3 "^warning: THREAD_MONITOR" "$BUILD/k_select.log" | sed 's/ See http.*//' | head -n 2
+        cmd "grep THREAD_MONITOR build/zephyr/.config"
+        cfg select | grep THREAD_MONITOR
+        echo
+        cmd cat imply_override.conf; cat "$d/imply_override.conf"
+        cmd west build -b mps2/an386 examples/ch06_select -- -DEXTRA_CONF_FILE=imply_override.conf
+        grep -c "^warning" "$BUILD/k_imply.log" | sed 's/^/warnings: /'
+        cmd "grep LOG_RUNTIME_FILTERING build/zephyr/.config"
+        cfg imply | grep LOG_RUNTIME
+    } > $OUT/ch06_select.txt 2>&1
+}
+
+sec_ch12b() {
+    (cd "$WS" && zbuild mps2/an386 freertos-to-zephyr/examples/ch12_watchdog ch12wd > /dev/null)
+    { cmd west build -b mps2/an386 examples/ch12_watchdog
+      cmd west build -d build -t run
+      runq ch12wd 5 20; } > $OUT/ch12_watchdog.txt 2>&1
+}
+
+sec_ch14b() {
+    local f
+    (cd "$WS" && zbuild native_sim/native/64 freertos-to-zephyr/examples/ch14_settings ch14 > /dev/null
+     zbuild native_sim/native/64 freertos-to-zephyr/examples/ch14_settings ch14fcb -- -DEXTRA_CONF_FILE=fcb.conf > /dev/null
+     zbuild native_sim/native/64 freertos-to-zephyr/examples/ch14_settings ch14zms -- -DEXTRA_CONF_FILE=zms.conf > /dev/null)
+    {
+        for b in nvs:ch14 fcb:ch14fcb zms:ch14zms; do
+            n=${b%%:*}; d=${b#*:}; rm -f "$BUILD/flash_$n.bin"
+            case $n in nvs) x="";; fcb) x=" -- -DEXTRA_CONF_FILE=fcb.conf";; zms) x=" -- -DEXTRA_CONF_FILE=zms.conf";; esac
+            cmd west build -b native_sim/native/64 examples/ch14_settings$x
+            for i in 1 2 3; do
+                cmd ./build/zephyr/zephyr.exe --flash=flash.bin
+                (cd "$BUILD" && timeout 3 ./$d/zephyr/zephyr.exe --flash="$BUILD/flash_$n.bin" 2>&1 | grep -E "^(loaded|stored|saved boot_count)")
+            done
+            cmd python3 tools/count_programmed.py flash.bin
+            python3 tools/count_programmed.py "$BUILD/flash_$n.bin"
+            echo
+        done
+    } > $OUT/ch14_backends.txt 2>&1
+}
+
+sec_ch16b() {
+    # needs the sysbuild of sec_ch16 in $BUILD/sysb; no board is available, so the images are checked and never booted
+    local T="python3 $WS/bootloader/mcuboot/scripts/imgtool.py" K="$WS/bootloader/mcuboot/root-ec-p256.pem" B="$BUILD/sysb"
+    local S="$B/sampler/zephyr/zephyr.signed.bin" W="$BUILD/imgcheck"
+    mkdir -p "$W"; cp "$S" "$W/good.bin"; cp "$S" "$W/bad.bin"
+    printf '\x55' | dd of="$W/bad.bin" bs=1 seek=$((0x2000)) conv=notrunc 2> /dev/null
+    [ -f "$W/other.pem" ] || $T keygen -k "$W/other.pem" -t ecdsa-p256
+    {
+        cmd imgtool verify -k root-ec-p256.pem good.bin;  $T verify -k "$K" "$W/good.bin" 2>&1 | grep -v -E "^$|Image was correctly validated$|^Image digest" ; $T verify -k "$K" "$W/good.bin" 2>&1 | grep -E "correctly validated"
+        echo
+        cmd "printf 'U' | dd of=bad.bin bs=1 seek=8192 conv=notrunc"
+        cmd imgtool verify -k root-ec-p256.pem bad.bin;   $T verify -k "$K" "$W/bad.bin" 2>&1 | tail -n 1
+        echo
+        cmd imgtool verify -k other.pem good.bin;         $T verify -k "$W/other.pem" "$W/good.bin" 2>&1 | tail -n 1
+        echo
+        for c in "" "--confirm"; do
+            cmd imgtool sign --key root-ec-p256.pem --header-size 0x400 --align 8 --version 1.2.0 --slot-size 0x40000 --pad $c zephyr.bin padded.bin
+            $T sign --key "$K" --header-size 0x400 --align 8 --version 1.2.0 --slot-size 0x40000 --pad $c "$B/sampler/zephyr/zephyr.bin" "$W/padded.bin" > /dev/null 2>&1
+            cmd "ls -l padded.bin | awk '{print \$5}'";   stat -c %s "$W/padded.bin"
+            cmd "tail -c 48 padded.bin | od -An -tx1"
+            tail -c 48 "$W/padded.bin" | od -An -tx1
+        done
+    } > $OUT/ch16_verify.txt 2>&1
+}
+
+sec_ch18b() {
+    if [ "${REUSE:-0}" != 1 ]; then
+        (cd "$WS" && zbuild mps2/an386 freertos-to-zephyr/examples/bench_ext be_base > /dev/null
+         zbuild mps2/an386 freertos-to-zephyr/examples/bench_ext be_imm -- -DEXTRA_CONF_FILE=immediate.conf > /dev/null
+         zbuild mps2/an386 freertos-to-zephyr/examples/bench_ext be_shell -- -DEXTRA_CONF_FILE=shell.conf > /dev/null)
+    fi
+    {
+        cmd west build -b mps2/an386 examples/bench_ext
+        cmd west build -d build -t run
+        runq be_base 25 150 | grep -v -E "^\[|^sample"
+        echo
+        cmd west build -b mps2/an386 examples/bench_ext -- -DEXTRA_CONF_FILE=immediate.conf
+        runq be_imm 25 150 | grep -v -E "^\[|^sample"
+        echo
+        cmd west build -b mps2/an386 examples/bench_ext -- -DEXTRA_CONF_FILE=shell.conf
+        runq be_shell 25 150 | grep -v -E "^\[|^sample"
+    } > $OUT/ch18_ext.txt 2>&1
+}
+
+sec_ch19b() {
+    (cd "$WS" && zbuild mps2/an386 freertos-to-zephyr/examples/ch19_net ch19net > /dev/null)
+    { cmd west build -b mps2/an386 examples/ch19_net
+      cmd west build -d build -t run
+      runq ch19net 5 30; } > $OUT/ch19_net.txt 2>&1
+}
+
+
 for s in "${@:-all}"; do
   if [ "$s" = all ]; then for f in $(declare -F | awk '{print $3}' | grep '^sec_'); do $f; done; else sec_$s; fi
 done

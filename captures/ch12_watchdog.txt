@@ -1,0 +1,7 @@
+$ west build -b mps2/an386 examples/ch12_watchdog
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+task_wdt_init returned 0
+logger: last feed at 390 ms, then it hangs
+watchdog: channel 1 expired at 690 ms, thread logger
+control: finished normally

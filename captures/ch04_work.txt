@@ -1,0 +1,14 @@
+$ west build -b mps2/an386 examples/ch04_work
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+start at 0 ms
+event 1 at 0 ms
+event 2 at 30 ms
+event 3 at 60 ms
+periodic 1 at 110 ms in thread slow_q, priority 10
+debounce fired at 150 ms, once for all the events
+periodic 2 at 220 ms in thread slow_q, priority 10
+periodic 3 at 330 ms in thread slow_q, priority 10
+periodic 4 at 440 ms in thread slow_q, priority 10
+remaining after schedule 210 ms, after a second schedule 100 ms, after reschedule 210 ms
+cancel while pending returned 1, remaining now 0 ms

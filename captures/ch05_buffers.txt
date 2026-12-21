@@ -1,0 +1,17 @@
+$ west build -b mps2/an386 examples/ch05_buffers
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+pipe: write of 20 bytes into a 16 byte pipe with K_NO_WAIT returned 16
+pipe: write when full returned -11 (EAGAIN is 11)
+pipe: read asking for 4 returned 4, first byte 0
+pipe: read asking for 20 returned 12 (the rest of the stream)
+pipe: read of an empty pipe with a 50 ms timeout returned -11
+ring_buf holds 20 bytes for two messages of 5 and 13 bytes
+message 1: 5 bytes, "hello"
+message 2: 13 bytes, "zephyr kernel"
+heap at start                     free  956, allocated    0, peak allocated    0
+heap after four blocks of 200     free  124, allocated  816, peak allocated  816
+heap: a block of 300 was refused with 532 bytes free in total, in two holes of 204 bytes and a tail of 124
+heap: a block of 200 was served from a hole
+heap with one hole reused         free  328, allocated  612, peak allocated  816
+heap after freeing everything     free  956, allocated    0, peak allocated  816

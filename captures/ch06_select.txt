@@ -1,0 +1,24 @@
+$ cat prj.conf
+CONFIG_THREAD_ANALYZER=y
+CONFIG_SHELL=y
+CONFIG_LOG=y
+$ west build -b mps2/an386 examples/ch06_select
+$ grep -E 'THREAD_MONITOR|INIT_STACKS|LOG_RUNTIME_FILTERING' build/zephyr/.config
+CONFIG_INIT_STACKS=y
+CONFIG_LOG_RUNTIME_FILTERING=y
+CONFIG_THREAD_MONITOR=y
+
+$ cat select_conflict.conf
+CONFIG_THREAD_MONITOR=n
+$ west build -b mps2/an386 examples/ch06_select -- -DEXTRA_CONF_FILE=select_conflict.conf
+warning: THREAD_MONITOR (defined at kernel/Kconfig:414) was assigned the value 'n' but got the value
+'y'.
+$ grep THREAD_MONITOR build/zephyr/.config
+CONFIG_THREAD_MONITOR=y
+
+$ cat imply_override.conf
+CONFIG_LOG_RUNTIME_FILTERING=n
+$ west build -b mps2/an386 examples/ch06_select -- -DEXTRA_CONF_FILE=imply_override.conf
+warnings: 0
+$ grep LOG_RUNTIME_FILTERING build/zephyr/.config
+# CONFIG_LOG_RUNTIME_FILTERING is not set

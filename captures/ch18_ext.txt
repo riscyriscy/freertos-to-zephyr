@@ -1,0 +1,26 @@
+$ west build -b mps2/an386 examples/bench_ext
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+steps per call, average of 1000 repetitions, empty loop removed
+semaphore give + take, kernel thread            49.6
+semaphore give + take, user thread             359.2
+LOG_INF with two integers                      279.0
+printk with two integers                       768.1
+
+$ west build -b mps2/an386 examples/bench_ext -- -DEXTRA_CONF_FILE=immediate.conf
+*** Booting Zephyr OS build 4e66dbffab0d ***
+steps per call, average of 1000 repetitions, empty loop removed
+semaphore give + take, kernel thread            49.6
+semaphore give + take, user thread             357.6
+LOG_INF with two integers                     5486.8
+printk with two integers                      2291.6
+
+$ west build -b mps2/an386 examples/bench_ext -- -DEXTRA_CONF_FILE=shell.conf
+*** Booting Zephyr OS build 4e66dbffab0d ***
+steps per call, average of 1000 repetitions, empty loop removed
+semaphore give + take, kernel thread            49.6
+semaphore give + take, user thread             359.2
+LOG_INF with two integers                      282.2
+printk with two integers                       768.1
+shell command "kernel uptime" returned 0
+shell_execute_cmd, kernel uptime              4644.0

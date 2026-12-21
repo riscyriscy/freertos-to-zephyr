@@ -1,0 +1,18 @@
+$ west build -b mps2/an386 examples/ch03_irqprio
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+nesting
+  1 low isr starts
+  2 high isr runs
+  3 low isr ends
+direct
+  1 direct isr runs
+  2 main took the semaphore
+locked
+  1 zero-latency isr runs
+  2 main holds the lock, both lines pended
+  3 low isr starts
+  4 high isr runs
+  5 low isr ends
+  6 main released the lock
+priorities in the NVIC: low 7, high 4, direct 5, zero-latency 0
