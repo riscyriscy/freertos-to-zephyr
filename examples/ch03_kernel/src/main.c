@@ -49,9 +49,8 @@ static void worker_entry(void *p1, void *p2, void *p3)
              * the bit that the ISR just posted is gone before it is read */
             ev = k_event_wait(&io_events, EVT_RX_DONE | EVT_TX_DONE, true, K_NO_WAIT);
         } else {
-            /* xEventGroupWaitBits with clearOnExit: read the bits, then clear the ones that were read */
-            ev = k_event_wait(&io_events, EVT_RX_DONE | EVT_TX_DONE, false, K_NO_WAIT);
-            k_event_clear(&io_events, ev);
+            /* clearOnExit: the returned bits are cleared in the same step */
+            ev = k_event_wait_safe(&io_events, EVT_RX_DONE | EVT_TX_DONE, false, K_NO_WAIT);
         }
         printk("worker: interrupt %u, events 0x%x, thread priority %d\n",
                rx_count, ev, k_thread_priority_get(k_current_get()));

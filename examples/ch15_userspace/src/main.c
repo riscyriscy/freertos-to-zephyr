@@ -12,7 +12,7 @@ void k_sys_fatal_error_handler(unsigned int reason, const struct arch_esf *esf)
 
 K_APPMEM_PARTITION_DEFINE(app_part);
 K_APP_BMEM(app_part) static uint32_t shared_counter;       /* the user thread may touch this */
-static uint32_t kernel_only = 0x1234;                        /* ordinary kernel data: it may not */
+static volatile uint32_t kernel_only = 0x1234;               /* kernel data in RAM: it may not */
 
 K_SEM_DEFINE(go, 0, 1);
 K_SEM_DEFINE(done, 0, 1);

@@ -16,5 +16,5 @@ module = APP
 module-str = app
 source "subsys/logging/Kconfig.template.log_config"
 
-# Must come last: pulls in the whole Zephyr Kconfig tree
+# The whole Zephyr Kconfig tree. Defaults set above this line win over Zephyr's
 source "Kconfig.zephyr"

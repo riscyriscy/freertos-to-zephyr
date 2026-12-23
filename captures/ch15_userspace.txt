@@ -13,8 +13,13 @@ $ west build -d build -t run
 user thread: running in user mode: 1
 user thread: shared_counter = 1
 user thread: reads kernel data
-value 4660
-main: kernel_only still 1234, shared_counter 1
+***** MPU FAULT *****
+  Data Access Violation
+  MMFAR Address: 0x20000868
+Faulting instruction address (r15/pc): 0x00000720
+>>> ZEPHYR FATAL ERROR 19: Unknown error on CPU 0
+Current thread: 0x20000bd8 (user)
+fatal error handler: reason 19, thread user
 
 == a user thread that uses an object it was not granted
 $ west build -b mps2/an386 examples/ch15_userspace -- -DCASE=2

@@ -21,7 +21,10 @@ cmsis            modules/hal/cmsis            512cc7e895e8491696b61f7ba8066b4a18
 cmsis_6          modules/hal/cmsis_6          1c1840af7a7e757d6e2fec3ddb0e5ce0dfcc93c8
 hal_nordic       modules/hal/nordic           c708b9fe1b7a36090c468374811a6e934b97e54a
 hal_stm32        modules/hal/stm32            c9550199186236d610092f4005f8c9bae2a6bfcf
+mbedtls          modules/crypto/mbedtls       c43f34b93797e81fd0257c30004dcd0ae332ae51
 mcuboot          bootloader/mcuboot           d7a6b3d9f4e3c3781c27bf7b6c401fff9c6d4b46
 picolibc         modules/lib/picolibc         01254932e8e81085817ed61fd858648584ffe37c
 segger           modules/debug/segger         50892fdbcf2f570e67baa72b8894a66b16946f72
+tf-psa-crypto    modules/crypto/tf-psa-crypto 765af96a20a2b408474dcd950372ba9af4d26b62
+tf-psa-crypto-drivers modules/crypto/tf-psa-crypto-drivers edb74a92e602cd21a218836aff41a0600229978c
 zcbor            modules/lib/zcbor            9164bd18dcd88ff9d9ef98279501fc1093571017

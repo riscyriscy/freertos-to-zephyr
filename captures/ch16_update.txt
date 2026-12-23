@@ -1,0 +1,20 @@
+$ west build -b native_sim/native/64 examples/ch16_update
+$ ./build/zephyr/zephyr.exe --flash=flash.bin -stop_at=1
+image confirmed at start: 1
+$ head -c 4096 /dev/zero > app.bin
+$ imgtool sign --header-size 0x200 --pad-header --align 8 \
+    --version 1.2.0 --slot-size 0x69000 --pad app.bin padded.bin
+$ dd if=padded.bin of=flash.bin bs=4096 seek=12 conv=notrunc
+$ ./build/zephyr/zephyr.exe --flash=flash.bin -stop_at=1
+image confirmed at start: 0
+confirm returned 0, confirmed now: 1
+$ ./build/zephyr/zephyr.exe --flash=flash.bin -stop_at=1
+image confirmed at start: 1
+
+$ west build --sysbuild -b nucleo_f429zi examples/ch16_update -- \
+    -DSB_CONFIG_BOOTLOADER_MCUBOOT=y \
+    -DSB_CONFIG_BOOT_SIGNATURE_TYPE_ECDSA_P256=y -DEXTRA_CONF_FILE=mcumgr.conf
+           FLASH:       36144 B     261562 B     13.82%
+             RAM:       12096 B       192 KB      6.15%
+           FLASH:       31328 B        32 KB     95.61%
+             RAM:       18176 B       192 KB      9.24%

@@ -47,7 +47,7 @@ void osal_thread_create(const char *name, void (*entry)(void *), void *arg, int 
     xTaskCreate(thread_trampoline, name, 256, ts, (UBaseType_t)level, NULL);
 }
 void osal_sleep_ms(uint32_t ms) { vTaskDelay(pdMS_TO_TICKS(ms)); }
-uint32_t osal_now_ms(void) { return (uint32_t)(xTaskGetTickCount() * 1000u / configTICK_RATE_HZ); }
+uint32_t osal_now_ms(void) { return (uint32_t)((uint64_t)xTaskGetTickCount() * 1000u / configTICK_RATE_HZ); }
 
 static void (*periodic_cb)(void);
 static void timer_cb(TimerHandle_t t) { (void)t; periodic_cb(); }       /* the timer service task: a thread */

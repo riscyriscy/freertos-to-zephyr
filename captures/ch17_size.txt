@@ -1,6 +1,6 @@
 $ arm-none-eabi-size port_freertos.elf zephyr.elf
    text	   data	    bss	    dec	    hex	filename
-  15668	     96	  17216	  32980	   80d4	port_freertos.elf
+  15652	     96	  17216	  32964	   80c4	port_freertos.elf
   23584	    272	  14442	  38298	   959a	zephyr.elf
 
 $ arm-none-eabi-size sampler.elf zephyr.elf

@@ -34,7 +34,7 @@ static int vdev_action(const struct device *dev, enum pm_device_action action)
 }
 static int vdev_init(const struct device *dev)
 {
-    /* the first state is ACTIVE; runtime PM takes over when the application enables it */
+    /* vdev starts active; enabling runtime PM here suspends it until the first get */
     (void)pm_device_runtime_enable(dev);
     return 0;
 }

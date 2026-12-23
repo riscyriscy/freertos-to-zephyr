@@ -45,8 +45,8 @@ sec_ch02() {
     {
         cmd west build -p always -b native_sim/native/64 zephyr/samples/hello_world
         grep -E "^(-- Board:|-- Found toolchain)" "$BUILD/hellosim.log" | sed 's/^-- //'
-        cmd ./build/zephyr/zephyr.exe
-        timeout 3 "$BUILD/hellosim/zephyr/zephyr.exe" 2>&1 | head -n 4
+        cmd ./build/zephyr/zephyr.exe -stop_at=3
+        timeout 10 "$BUILD/hellosim/zephyr/zephyr.exe" -stop_at=3 2>&1 | head -n 4
     } > $OUT/ch02_native_sim.txt 2>&1
     {
         cmd west boards -n \"nucleo_f429zi\|native_sim\|mps2\|qemu_cortex_m3\"
@@ -155,7 +155,7 @@ sec_ch18() {
         (cd "$BUILD" && timeout 20 $QEMU -semihosting-config enable=on,target=native -kernel frt/bench/bench.elf 2>&1 | grep -v "terminating on signal" | head -n 12)
     } > $OUT/ch18_cost.txt 2>&1
     {
-        cmd arm-none-eabi-size bench.elf zephyr.elf
+        cmd arm-none-eabi-size bench.elf bench386 bench386nf bench_ts bench386ts
         (cd "$BUILD" && arm-none-eabi-size frt/bench/bench.elf bench386/zephyr/zephyr.elf bench386nf/zephyr/zephyr.elf bench_ts/zephyr/zephyr.elf bench386ts/zephyr/zephyr.elf | sed -e 's#frt/bench/##' -e 's#/zephyr/zephyr.elf##')
     } > $OUT/ch18_size.txt 2>&1
 }
@@ -479,6 +479,37 @@ sec_ch16b() {
             tail -c 48 "$W/padded.bin" | od -An -tx1
         done
     } > $OUT/ch16_verify.txt 2>&1
+}
+
+sec_ch16c() {
+    # the self-confirming application: run on native_sim with a padded slot, built for the Nucleo with MCUboot
+    local W="$BUILD/confirm" T="python3 $WS/bootloader/mcuboot/scripts/imgtool.py"
+    mkdir -p "$W"; rm -f "$W/flash.bin"
+    (cd "$WS" && zbuild native_sim/native/64 freertos-to-zephyr/examples/ch16_update upd > /dev/null
+     ZEPHYR_TOOLCHAIN_VARIANT=gnuarmemb west build -p always --sysbuild -b nucleo_f429zi freertos-to-zephyr/examples/ch16_update -d "$BUILD/updn" -- -DSB_CONFIG_BOOTLOADER_MCUBOOT=y -DSB_CONFIG_BOOT_SIGNATURE_TYPE_ECDSA_P256=y -DEXTRA_CONF_FILE=mcumgr.conf > "$BUILD/updn.log" 2>&1)
+    # a padded image ends in the MCUboot magic, which is what a slot holds after a test swap
+    head -c 4096 /dev/zero > "$W/app.bin"
+    $T sign --header-size 0x200 --pad-header --align 8 --version 1.2.0 --slot-size 0x69000 --pad "$W/app.bin" "$W/padded.bin" > /dev/null
+    sim() { timeout 5 "$BUILD/upd/zephyr/zephyr.exe" --flash="$W/flash.bin" -stop_at=1 2>&1 | grep -E "confirm"; }
+    {
+        cmd west build -b native_sim/native/64 examples/ch16_update
+        cmd ./build/zephyr/zephyr.exe --flash=flash.bin -stop_at=1
+        sim
+        cmd 'head -c 4096 /dev/zero > app.bin'
+        cmd 'imgtool sign --header-size 0x200 --pad-header --align 8 \'
+        echo '    --version 1.2.0 --slot-size 0x69000 --pad app.bin padded.bin'
+        cmd dd if=padded.bin of=flash.bin bs=4096 seek=12 conv=notrunc
+        dd if="$W/padded.bin" of="$W/flash.bin" bs=4096 seek=12 conv=notrunc status=none
+        cmd ./build/zephyr/zephyr.exe --flash=flash.bin -stop_at=1
+        sim
+        cmd ./build/zephyr/zephyr.exe --flash=flash.bin -stop_at=1
+        sim
+        echo
+        cmd 'west build --sysbuild -b nucleo_f429zi examples/ch16_update -- \'
+        echo '    -DSB_CONFIG_BOOTLOADER_MCUBOOT=y \'
+        echo '    -DSB_CONFIG_BOOT_SIGNATURE_TYPE_ECDSA_P256=y -DEXTRA_CONF_FILE=mcumgr.conf'
+        grep -E "^\s+(FLASH|RAM):" "$BUILD/updn.log"
+    } > $OUT/ch16_update.txt 2>&1
 }
 
 sec_ch18b() {
