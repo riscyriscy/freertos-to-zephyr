@@ -512,6 +512,45 @@ sec_ch16c() {
     } > $OUT/ch16_update.txt 2>&1
 }
 
+sec_ch16d() {
+    # MCUmgr from the host: upload an image, mark it for test and reset. Needs smpmgr (pip install smpmgr).
+    command -v smpmgr > /dev/null || { echo "ch16d needs smpmgr (pip install smpmgr)"; return 0; }
+    local W="$BUILD/mcumgr" T="python3 $WS/bootloader/mcuboot/scripts/imgtool.py"
+    mkdir -p "$W"; rm -f "$W/console.txt" "$W/qemu.log"
+    (cd "$WS" && zbuild mps2/an386 freertos-to-zephyr/examples/ch16_update mc16 -- -DEXTRA_CONF_FILE=mcumgr.conf > /dev/null) || return 1
+    $T sign --header-size 0x200 --pad-header --align 4 --version 1.1.0 --slot-size 0x40000 "$BUILD/mc16/zephyr/zephyr.bin" "$W/update.bin" > /dev/null
+    qemu-system-arm -machine mps2-an386 -display none -monitor none -serial file:"$W/console.txt" -serial pty -kernel "$BUILD/mc16/zephyr/zephyr.elf" > "$W/qemu.log" 2>&1 &
+    local qpid=$! pty hash
+    sleep 2
+    pty=$(grep -o '/dev/pts/[0-9]*' "$W/qemu.log" | head -n 1)
+    # drop the client's warning about the missing parameters command, its spinner lines and splitStatus
+    smp() { (cd "$W" && COLUMNS=100 timeout 60 smpmgr --port "$pty" "$@" 2>&1) | awk '/WARNING/{skip=1; next} skip && /^ /{next} {skip=0} /Connecting to|Waiting for|^splitStatus/{next} {gsub(/(━)+ */, ""); print}'; }
+    {
+        cmd west build -b mps2/an386 examples/ch16_update -- -DEXTRA_CONF_FILE=mcumgr.conf
+        cmd 'imgtool sign --header-size 0x200 --pad-header --align 4 --version 1.1.0 \'
+        echo '    --slot-size 0x40000 build/zephyr/zephyr.bin update.bin'
+        cmd 'qemu-system-arm -machine mps2-an386 -display none -monitor none \'
+        echo '    -serial file:console.txt -serial pty -kernel build/zephyr/zephyr.elf'
+        grep "redirected to" "$W/qemu.log"
+        cmd smpmgr --port $pty image upload update.bin
+        smp image upload update.bin
+        cmd smpmgr --port $pty image state-read
+        smp image state-read
+        hash=$( (cd "$W" && COLUMNS=100 timeout 60 smpmgr --port "$pty" image state-read 2>/dev/null) | grep -o "HashBytes('[0-9A-F]*')" | head -n 1 | cut -d"'" -f2)
+        cmd "smpmgr --port $pty image state-write \\"
+        echo "    $hash"
+        smp image state-write "$hash" > /dev/null
+        cmd smpmgr --port $pty image state-read
+        smp image state-read
+        cmd smpmgr --port $pty os reset
+        smp os reset > /dev/null
+        sleep 2
+        cmd cat console.txt
+        cat "$W/console.txt"
+    } > $OUT/ch16_mcumgr.txt 2>&1
+    kill $qpid
+}
+
 sec_ch18b() {
     if [ "${REUSE:-0}" != 1 ]; then
         (cd "$WS" && zbuild mps2/an386 freertos-to-zephyr/examples/bench_ext be_base > /dev/null

@@ -1,0 +1,40 @@
+$ west build -b mps2/an386 examples/ch16_update -- -DEXTRA_CONF_FILE=mcumgr.conf
+$ imgtool sign --header-size 0x200 --pad-header --align 4 --version 1.1.0 \
+    --slot-size 0x40000 build/zephyr/zephyr.bin update.bin
+$ qemu-system-arm -machine mps2-an386 -display none -monitor none \
+    -serial file:console.txt -serial pty -kernel build/zephyr/zephyr.elf
+char device redirected to /dev/pts/0 (label serial1)
+$ smpmgr --port /dev/pts/0 image upload update.bin
+update.bin 100.0% • 48.9/48.9 kB • 9.3 kB/s • 0:00:00
+$ smpmgr --port /dev/pts/0 image state-read
+ImageState(
+    slot=1,
+    version='1.1.0',
+    image=None,
+    hash=HashBytes('CF2A76BC36237867545702C3D53F26F1BF15AA3A1623E5A7460671459B5316CF'),
+    bootable=True,
+    pending=False,
+    confirmed=False,
+    active=False,
+    permanent=False
+)
+$ smpmgr --port /dev/pts/0 image state-write \
+    CF2A76BC36237867545702C3D53F26F1BF15AA3A1623E5A7460671459B5316CF
+$ smpmgr --port /dev/pts/0 image state-read
+ImageState(
+    slot=1,
+    version='1.1.0',
+    image=None,
+    hash=HashBytes('CF2A76BC36237867545702C3D53F26F1BF15AA3A1623E5A7460671459B5316CF'),
+    bootable=True,
+    pending=True,
+    confirmed=False,
+    active=False,
+    permanent=False
+)
+$ smpmgr --port /dev/pts/0 os reset
+$ cat console.txt
+*** Booting Zephyr OS build 4e66dbffab0d ***
+image confirmed at start: 1
+*** Booting Zephyr OS build 4e66dbffab0d ***
+image confirmed at start: 1

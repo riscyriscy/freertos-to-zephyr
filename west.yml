@@ -17,7 +17,6 @@ manifest:
           - picolibc
           - mcuboot
           - zcbor
-          - tinycrypt
           - mbedtls
           - tf-psa-crypto
           - tf-psa-crypto-drivers

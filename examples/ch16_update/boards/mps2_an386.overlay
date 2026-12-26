@@ -1,0 +1,32 @@
+/*
+ * For trying MCUmgr in QEMU. MCUmgr takes the second UART, and the simulated
+ * flash holds the two image slots. There is no bootloader in this build.
+ */
+/ {
+	chosen {
+		zephyr,uart-mcumgr = &uart1;
+		zephyr,code-partition = &slot0_partition;
+	};
+};
+
+&flash_sim0 {
+	reg = <0x00000000 0x80000>;
+
+	/delete-node/ partitions;
+
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		slot0_partition: partition@0 {
+			label = "image-0";
+			reg = <0x00000000 0x40000>;
+		};
+
+		slot1_partition: partition@40000 {
+			label = "image-1";
+			reg = <0x00040000 0x40000>;
+		};
+	};
+};
