@@ -1,4 +1,4 @@
-$ west build -b native_sim/native/64 examples/ch14_settings
+$ west build -p always -b native_sim/native/64 examples/ch14_settings
 $ rm -f flash.bin
 $ ./build/zephyr/zephyr.exe --flash=flash.bin
   vdev action: SUSPEND (clock gated)

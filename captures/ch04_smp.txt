@@ -1,4 +1,4 @@
-$ west build -b qemu_cortex_a53/qemu_cortex_a53/smp examples/ch04_smp
+$ west build -p always -b qemu_cortex_a53/qemu_cortex_a53/smp examples/ch04_smp
 $ qemu-system-aarch64 -cpu cortex-a53 -machine virt,gic-version=3 -smp cpus=2 -kernel zephyr.elf
 *** Booting Zephyr OS build 4e66dbffab0d ***
 Secondary CPU core 1 (MPID:0x1) is up

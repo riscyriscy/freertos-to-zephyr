@@ -1,4 +1,4 @@
-$ west build -b native_sim/native/64 examples/ch14_settings
+$ west build -p always -b native_sim/native/64 examples/ch14_settings
 $ ./build/zephyr/zephyr.exe --flash=flash.bin
 loaded: boot_count 0, period_ms 100 (rc 0)
 saved boot_count 1
@@ -12,7 +12,7 @@ saved boot_count 3
 $ python3 tools/count_programmed.py flash.bin
 108 of 2097152 bytes programmed
 
-$ west build -b native_sim/native/64 examples/ch14_settings -- -DEXTRA_CONF_FILE=fcb.conf
+$ west build -p always -b native_sim/native/64 examples/ch14_settings -- -DEXTRA_CONF_FILE=fcb.conf
 $ ./build/zephyr/zephyr.exe --flash=flash.bin
 loaded: boot_count 0, period_ms 100 (rc 0)
 saved boot_count 1
@@ -26,7 +26,7 @@ saved boot_count 3
 $ python3 tools/count_programmed.py flash.bin
 89 of 2097152 bytes programmed
 
-$ west build -b native_sim/native/64 examples/ch14_settings -- -DEXTRA_CONF_FILE=zms.conf
+$ west build -p always -b native_sim/native/64 examples/ch14_settings -- -DEXTRA_CONF_FILE=zms.conf
 $ ./build/zephyr/zephyr.exe --flash=flash.bin
 loaded: boot_count 0, period_ms 100 (rc 0)
 saved boot_count 1

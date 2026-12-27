@@ -1,4 +1,4 @@
-$ west build -p always -b mps2/an386 zephyr/samples/hello_world
+$ west build -p always -b mps2/an386 ../zephyr/samples/hello_world
 Board: mps2, qualifiers: an386
 Found toolchain: gnuarmemb (/usr)
 Memory region         Used Size  Region Size  %age Used

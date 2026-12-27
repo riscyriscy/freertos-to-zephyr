@@ -1,0 +1,8 @@
+$ west build -p always -b mps2/an385 examples/sampler -- -DCONF_FILE=plain.conf -DAPP_PLAIN_NOLINK=ON
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+[00:00:00.000,000] <inf> app: sampler 1.2.0 on mps2, period 100 ms
+[00:00:00.000,000] <err> os: ***** MPU FAULT *****
+[00:00:00.000,000] <err> os:   Instruction Access Violation
+[00:00:00.000,000] <err> os: Faulting instruction address (r15/pc): 0xfffffb20
+[00:00:00.000,000] <err> os: >>> ZEPHYR FATAL ERROR 20: Unknown error on CPU 0

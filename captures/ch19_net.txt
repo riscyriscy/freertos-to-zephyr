@@ -1,4 +1,4 @@
-$ west build -b mps2/an386 examples/ch19_net
+$ west build -p always -b mps2/an386 examples/ch19_net
 $ west build -d build -t run
 *** Booting Zephyr OS build 4e66dbffab0d ***
 server: bind returned 0

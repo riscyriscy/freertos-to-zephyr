@@ -3,6 +3,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/net/socket.h>
 #include <zephyr/net/net_if.h>
+#include <errno.h>
 #include <string.h>
 
 #define PORT 4242
@@ -18,6 +19,10 @@ static void server_entry(void *a, void *b, void *c)
         char buf[64];
         struct sockaddr_in from; socklen_t fl = sizeof(from);
         int n = zsock_recvfrom(s, buf, sizeof(buf) - 1, 0, (struct sockaddr *)&from, &fl);
+        if (n < 0) {                        /* buf[-1] would be outside the array */
+            printk("server: recvfrom failed, errno %d\n", errno);
+            break;
+        }
         buf[n] = 0;
         printk("server: received %d bytes \"%s\", echoing\n", n, buf);
         zsock_sendto(s, buf, n, 0, (struct sockaddr *)&from, fl);

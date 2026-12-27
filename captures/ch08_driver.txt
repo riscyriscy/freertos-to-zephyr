@@ -1,4 +1,4 @@
-$ west build -b mps2/an386 examples/ch08_driver
+$ west build -p always -b mps2/an386 examples/ch08_driver
 $ west build -d build -t run
 init vsensor0: scale 3
 init vsensor1: scale 7, returns -EIO

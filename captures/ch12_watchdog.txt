@@ -1,4 +1,4 @@
-$ west build -b mps2/an386 examples/ch12_watchdog
+$ west build -p always -b mps2/an386 examples/ch12_watchdog
 $ west build -d build -t run
 *** Booting Zephyr OS build 4e66dbffab0d ***
 task_wdt_init returned 0

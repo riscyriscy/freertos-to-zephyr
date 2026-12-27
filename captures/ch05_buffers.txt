@@ -1,4 +1,4 @@
-$ west build -b mps2/an386 examples/ch05_buffers
+$ west build -p always -b mps2/an386 examples/ch05_buffers
 $ west build -d build -t run
 *** Booting Zephyr OS build 4e66dbffab0d ***
 pipe: write of 20 bytes into a 16 byte pipe with K_NO_WAIT returned 16

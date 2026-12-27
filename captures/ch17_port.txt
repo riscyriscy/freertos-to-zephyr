@@ -8,7 +8,7 @@ $ qemu-system-arm -machine mps2-an386 -nographic -icount shift=5,sleep=off -semi
 [00:00:04.000] t=4s history=40 samples
 [00:00:05.000] t=5s history=50 samples
 
-$ west build -b mps2/an386 examples/ch17_port/zephyr
+$ west build -p always -b mps2/an386 examples/ch17_port/zephyr
 $ west build -d build -t run
 *** Booting Zephyr OS build 4e66dbffab0d ***
 [00:00:00.000] sampler, period 100 ms

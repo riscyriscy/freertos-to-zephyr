@@ -3,6 +3,7 @@
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WS="$(dirname "$REPO")"
 export ZEPHYR_BASE="$WS/zephyr"
+export ZEPHYR_TOOLCHAIN_VARIANT="${ZEPHYR_TOOLCHAIN_VARIANT:-gnuarmemb}"   # native_sim uses the host GCC regardless
 export GNUARMEMB_TOOLCHAIN_PATH="${GNUARMEMB_TOOLCHAIN_PATH:-/usr}"
 BUILD="${BUILD:-/tmp/zbuild}"          # build directories
 QEMU="qemu-system-arm -machine mps2-an386 -nographic -icount shift=5,sleep=off"

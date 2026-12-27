@@ -1,4 +1,4 @@
-$ west build -b mps2/an386 examples/ch05_memory
+$ west build -p always -b mps2/an386 examples/ch05_memory
 $ west build -d build -t run
 *** Booting Zephyr OS build 4e66dbffab0d ***
 k_malloc(600) four times from a heap of 2048 bytes: 3 served, the last one returned NULL

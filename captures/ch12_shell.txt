@@ -1,4 +1,4 @@
-$ west build -b mps2/an386 examples/sampler -- -DEXTRA_CONF_FILE=shell.conf
+$ west build -p always -b mps2/an386 examples/sampler -- -DEXTRA_CONF_FILE=shell.conf
 $ python3 tools/shell_session.py build/zephyr/zephyr.elf "kernel version" "kernel uptime" "kernel thread list" "kernel thread stacks"
 uart:~$ kernel version
 Zephyr version 4.5.1

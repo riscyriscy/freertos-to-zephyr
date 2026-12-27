@@ -24,10 +24,15 @@ mkdir ws && cd ws
 git clone https://github.com/riscyriscy/freertos-to-zephyr
 west init -l freertos-to-zephyr
 west update --narrow -o=--depth=1
-pip install -r zephyr/scripts/requirements.txt
+west zephyr-export
+west packages pip --install
+cd freertos-to-zephyr
+. tools/env.sh
 ```
 
-Then `. freertos-to-zephyr/tools/env.sh` loads the helper functions, and `freertos-to-zephyr/tools/capture.sh ch04` regenerates `captures/ch04_sched.txt`. The sysbuild example of chapter 16 needs the `mbedtls`, `tf-psa-crypto` and `tf-psa-crypto-drivers` modules, which the manifest allows.
+On Ubuntu 24.04 the host tools are `git cmake ninja-build gperf device-tree-compiler python3-venv gcc-arm-none-eabi qemu-system-arm build-essential`.
+
+The commands in the book and in `captures/` are typed in this folder, `freertos-to-zephyr`. `tools/env.sh` sets `ZEPHYR_BASE`, `ZEPHYR_TOOLCHAIN_VARIANT` and `GNUARMEMB_TOOLCHAIN_PATH` and loads the helper functions, and `tools/capture.sh ch04` regenerates `captures/ch04_sched.txt`. The sysbuild example of chapter 16 needs the `mbedtls`, `tf-psa-crypto` and `tf-psa-crypto-drivers` modules, which the manifest allows.
 
 The multicore example of chapter 4 (`capture.sh ch04b`) builds for `qemu_cortex_a53/qemu_cortex_a53/smp` and needs `qemu-system-aarch64` and an AArch64 compiler. With the distribution compiler it is selected with `ZEPHYR_TOOLCHAIN_VARIANT=cross-compile` and `CROSS_COMPILE=/usr/bin/aarch64-linux-gnu-`, and the file `examples/ch04_smp/toolchain.conf` adds the two settings that compiler needs. Section names with a `b` suffix (`ch03b`, `ch04b`, `ch05b`, `ch06b`, `ch12b`, `ch14b`, `ch16b`, `ch18b`, `ch19b`) regenerate the captures that were added to the second version of the book; `ch16b` needs the sysbuild directory of `ch16` and `REUSE=1` reuses builds made earlier. The section `ch16c` runs and builds the self-confirming application of `examples/ch16_update`. The section `ch16d` builds the same application with MCUmgr for `mps2/an386`, runs it under QEMU and drives it from the host with `smpmgr` (`pip install smpmgr`, run with 0.20.3).
 

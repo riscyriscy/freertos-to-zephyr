@@ -1,4 +1,4 @@
-$ west build -b mps2/an386 examples/ch04_sched
+$ west build -p always -b mps2/an386 examples/ch04_sched
 $ west build -d build -t run
 *** Booting Zephyr OS build 4e66dbffab0d ***
 main     priority   0, in ISR: 0

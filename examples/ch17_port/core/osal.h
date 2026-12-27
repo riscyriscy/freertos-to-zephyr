@@ -23,7 +23,8 @@ void osal_thread_create(const char *name, void (*entry)(void *), void *arg, int 
 void osal_sleep_ms(uint32_t ms);
 uint32_t osal_now_ms(void);
 
-/* The callback runs in a thread, never in an interrupt: it may block briefly and call osal_queue_put */
+/* The callback runs in a thread, never in an interrupt. It must not block, because the FreeRTOS
+ * timer task runs it: a call to osal_queue_put from the callback passes a timeout of 0 */
 void osal_periodic(uint32_t period_ms, void (*callback)(void));
 
 void osal_log(const char *fmt, ...);

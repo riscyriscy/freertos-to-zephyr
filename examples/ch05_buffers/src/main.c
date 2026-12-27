@@ -34,6 +34,10 @@ static void pipe_demo(void)
 static void put_message(const char *text)
 {
     uint8_t len = strlen(text);
+
+    if (ring_buf_space_get(&isr_ring) < sizeof(len) + len) {
+        return;                     /* no room for the whole message: drop it */
+    }
     ring_buf_put(&isr_ring, &len, 1);
     ring_buf_put(&isr_ring, (const uint8_t *)text, len);
 }

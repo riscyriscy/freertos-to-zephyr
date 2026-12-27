@@ -75,7 +75,8 @@ int main(void)
     mark(rc == 0 ? "main took the semaphore" : "main timed out");
     dump("direct");
 
-    /* 3. irq_lock(): the normal line waits for irq_unlock(), the zero-latency line does not */
+    /* 3. irq_lock(): the normal line waits for irq_unlock(),
+     *    the zero-latency line does not */
     unsigned int key = irq_lock();
     NVIC_SetPendingIRQ(IRQ_LOW);
     NVIC_SetPendingIRQ(IRQ_ZLI);

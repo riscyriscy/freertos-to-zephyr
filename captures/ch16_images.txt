@@ -1,7 +1,7 @@
-$ ls -l build/sampler/zephyr/zephyr.bin build/sampler/zephyr/zephyr.signed.bin build/mcuboot/zephyr/zephyr.bin
-31328 mcuboot/zephyr/zephyr.bin
-44396 sampler/zephyr/zephyr.bin
-44548 sampler/zephyr/zephyr.signed.bin
+$ stat -c '%s %n' build/mcuboot/zephyr/zephyr.bin build/sampler/zephyr/zephyr.bin build/sampler/zephyr/zephyr.signed.bin
+31328 build/mcuboot/zephyr/zephyr.bin
+44396 build/sampler/zephyr/zephyr.bin
+44548 build/sampler/zephyr/zephyr.signed.bin
 
 $ imgtool dumpinfo build/sampler/zephyr/zephyr.signed.bin
 Printing content of signed image: zephyr.signed.bin 
@@ -20,8 +20,15 @@ version:            1.2.0+0
         type: KEYHASH (0x1)	        len:  0x20
         type: ECDSASIG (0x22)	        len:  0x48
 
-$ grep -A2 'label = "image' build/sampler/zephyr/zephyr.dts
- label = "mcuboot";  reg = < 0x0 0x8000 >;
- label = "image-0";  reg = < 0x20000 0x40000 >;
- label = "image-1";  reg = < 0x60000 0x40000 >;
- label = "image-scratch";  reg = < 0xa0000 0x20000 >;
+$ grep -E -A1 'label = "(mcuboot|image-)' build/sampler/zephyr/zephyr.dts
+    label = "mcuboot";
+    reg = < 0x0 0x8000 >;
+--
+    label = "image-0";
+    reg = < 0x20000 0x40000 >;
+--
+    label = "image-1";
+    reg = < 0x60000 0x40000 >;
+--
+    label = "image-scratch";
+    reg = < 0xa0000 0x20000 >;
