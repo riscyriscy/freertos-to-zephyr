@@ -1,0 +1,8 @@
+$ west build -b mps2/an386 examples/ch05_work_poll
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+t= 31  data, handler in sysworkq
+t= 62  data, handler in sysworkq
+t=163  no data for 100 ms, poll_result -11
+t=213  k_work_poll_cancel returned 0
+t=244  semaphore count 1 after a give with the work cancelled

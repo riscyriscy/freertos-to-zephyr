@@ -1,0 +1,14 @@
+$ west build -b mps2/an386 examples/ch05_poll
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+t= 21  button
+t= 41  reading(1)=512 reading(2)=733
+t= 61  tx_done(0)
+t= 81  button tx_done(-5)
+t=182  nothing for 100 ms, k_poll returned -11
+-- the semaphore is given and never taken
+poll: rc 0 after 0 ms, state SEM_AVAILABLE
+poll: rc 0 after 0 ms, state SEM_AVAILABLE
+poll: rc 0 after 0 ms, state SEM_AVAILABLE
+-- the semaphore is taken and state is left set
+poll: rc -11 after 101 ms, state SEM_AVAILABLE

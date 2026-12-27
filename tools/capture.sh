@@ -395,6 +395,14 @@ sec_ch05b() {
     { cmd west build -b mps2/an386 examples/ch05_buffers
       cmd west build -d build -t run
       runq ch05buf 5 40; } > $OUT/ch05_buffers.txt 2>&1
+    (cd "$WS" && zbuild mps2/an386 freertos-to-zephyr/examples/ch05_poll ch05poll > /dev/null)
+    { cmd west build -b mps2/an386 examples/ch05_poll
+      cmd west build -d build -t run
+      runq ch05poll 5 40; } > $OUT/ch05_poll.txt 2>&1
+    (cd "$WS" && zbuild mps2/an386 freertos-to-zephyr/examples/ch05_work_poll ch05wpoll > /dev/null)
+    { cmd west build -b mps2/an386 examples/ch05_work_poll
+      cmd west build -d build -t run
+      runq ch05wpoll 5 40; } > $OUT/ch05_work_poll.txt 2>&1
 }
 
 sec_ch06b() {
