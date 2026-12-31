@@ -378,6 +378,14 @@ sec_ch17b() {
       runq cmsis_silent 8 12; } > $OUT/ch17_cmsis_silent.txt 2>&1
 }
 
+sec_ch17c() {
+    # JSON with the json library of Zephyr
+    (cd "$WS" && zbuild mps2/an386 freertos-to-zephyr/examples/ch17_json json > /dev/null)
+    { cmd west build -p always -b mps2/an386 examples/ch17_json
+      cmd west build -d build -t run
+      runq json 5 30; } > $OUT/ch17_json.txt 2>&1
+}
+
 # Sections added for the second edition of the omissions: interrupts, work queues, SMP, byte streams, heaps,
 # Kconfig rules, watchdogs, settings backends, image checks, extra costs and networking.
 sec_ch03b() {

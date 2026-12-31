@@ -1,0 +1,21 @@
+$ west build -p always -b mps2/an386 examples/ch17_json
+$ west build -d build -t run
+*** Booting Zephyr OS build 4e66dbffab0d ***
+rx: {"cmd":"set_period","period_ms":250}
+  result: accepted
+rx: {"cmd":"set_period","period_ms":2
+  json_obj_parse returned -22
+  result: not accepted
+rx: {"cmd":"set_period","period_ms":"fast"}
+  json_obj_parse returned -22
+  result: not accepted
+rx: {"cmd":"set_period","period_ms":4294967546}
+  result: period_ms is out of range
+rx: {"cmd":"set_period"}
+  result: period_ms is missing
+rx: {"cmd":"reboot"}
+  result: unknown command
+tx: {"device":"node7","period_ms":250}
+24 byte buffer: json_obj_encode_buf returned -12
+device name with quotes: {"device":"pump \"A\"","period_ms":250}
+main stack: 480 of 1024 bytes never used
