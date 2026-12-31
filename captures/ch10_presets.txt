@@ -7,6 +7,9 @@ Available configure presets:
 $ cmake --preset qemu
   BOARD="mps2/an386"
 Preset environment variables:
+  GNUARMEMB_TOOLCHAIN_PATH="/usr"
+  ZEPHYR_BASE="WEST_TOPDIR/freertos-to-zephyr/examples/sampler/../../../zephyr"
+  ZEPHYR_TOOLCHAIN_VARIANT="gnuarmemb"
 -- Application: WEST_TOPDIR/freertos-to-zephyr/examples/sampler
 -- Board: mps2, qualifiers: an386
 -- Build files have been written to: WEST_TOPDIR/build/qemu

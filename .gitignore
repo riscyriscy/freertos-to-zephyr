@@ -4,3 +4,5 @@ build-*/
 flash.bin
 __pycache__/
 twister-out*/
+# Settings of one machine
+CMakeUserPresets.json

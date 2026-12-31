@@ -254,7 +254,7 @@ sec_ch10b() {
         cmd cmake --list-presets
         cmake --list-presets 2>&1 | grep -v '^$'
         cmd cmake --preset qemu
-        cmake --preset qemu 2>&1 | grep -E "^Preset|BOARD=|ZEPHYR_TOOLCHAIN_VARIANT|^-- (Application|Board|Build files)" | sed "s#$WS#WEST_TOPDIR#g"
+        cmake --preset qemu 2>&1 | grep -E "^Preset|BOARD=|GNUARMEMB_TOOLCHAIN_PATH=|ZEPHYR_BASE=|ZEPHYR_TOOLCHAIN_VARIANT=|^-- (Application|Board|Build files)" | sed "s#$WS#WEST_TOPDIR#g"
         cmd cmake --build --preset qemu
         cmake --build --preset qemu 2>&1 | quiet | grep -E "FLASH|RAM|Linking C executable zephyr/zephyr.elf"
     } > ../../$OUT/ch10_presets.txt 2>&1
