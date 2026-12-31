@@ -1,0 +1,13 @@
+$ cd /tmp
+$ west build
+usage: west [-h] [-z ZEPHYR_BASE] [-v] [-q] [-V] <command> ...
+west: unknown command "build"; do you need to run this inside a workspace?
+$ west topdir
+WEST_TOPDIR
+$ west config build.board mps2/an386
+$ west config -l
+manifest.path=freertos-to-zephyr
+manifest.file=west.yml
+zephyr.base=zephyr
+build.board=mps2/an386
+$ west config -d build.board

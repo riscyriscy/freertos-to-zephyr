@@ -58,6 +58,27 @@ sec_ch02() {
     } > $OUT/ch02_boards.txt 2>&1
 }
 
+sec_ch02b() {
+    local old
+    {
+        cmd cd /tmp
+        cmd west build
+        (cd /tmp && env -u ZEPHYR_BASE west build 2>&1)
+    } > $OUT/ch02_workspace.txt 2>&1
+    old=$(west config --local build.board 2>/dev/null)   # put back a board that was already set
+    {
+        cmd west topdir
+        west topdir | sed "s#$WS#WEST_TOPDIR#g"
+        cmd west config build.board mps2/an386
+        west config build.board mps2/an386
+        cmd west config -l
+        west config -l | grep -E "^(manifest\.(path|file)|zephyr\.base|build\.board)="
+        cmd west config -d build.board
+        west config -d build.board
+    } >> $OUT/ch02_workspace.txt 2>&1
+    if [ -n "$old" ]; then west config --local build.board "$old"; fi
+}
+
 sec_ch03() {
     { cmd west build -p always -b mps2/an386 examples/ch03_kernel
       cmd west build -d build -t run
