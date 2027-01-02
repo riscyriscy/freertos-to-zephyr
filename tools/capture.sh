@@ -358,6 +358,14 @@ sec_ch06() {
         cmd grep SHELL_BACKEND_SERIAL build/zephyr/.config
         grep SHELL_BACKEND_SERIAL "$BUILD/k2/zephyr/.config" | head -n 2
     } > $OUT/ch06_unmet.txt 2>&1
+    {
+        cmd "west build -p always -b mps2/an386 examples/sampler -- \\"
+        echo '    -DEXTRA_CONF_FILE="obs.conf;range.conf"'
+        (cd "$WS" && ZEPHYR_TOOLCHAIN_VARIANT=gnuarmemb west build --cmake-only -p always -b mps2/an386 freertos-to-zephyr/examples/sampler -d "$BUILD/range" -- -DEXTRA_CONF_FILE="obs.conf;range.conf" > "$BUILD/range.log" 2>&1)
+        sed -n '/^warning: THREAD_ANALYZER_AUTO_INTERVAL/,/^$/p' "$BUILD/range.log" | head -n 3 | tr '\n' ' ' | sed -e 's/(defined at [^)]*) //' -e 's/ See .*//'; echo
+        grep '^warning: user value' "$BUILD/range.log" | sed 's/(defined at [^)]*) //'
+        grep '^error: Aborting' "$BUILD/range.log"
+    } > $OUT/ch06_range.txt 2>&1
 }
 
 sec_ch12() {
